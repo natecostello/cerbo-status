@@ -1,0 +1,40 @@
+[project]
+name = "cerbo-NSC"
+version = "0.1.0"
+description = "Decode what a Victron Cerbo GX sends on the CAN bus"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.8"
+dependencies = [
+    "python-can",
+    "instrument_logger-NSC @ git+https://github.com/natecostello/instrument_logger.git",
+]
+
+[project.urls]
+Homepage = "https://github.com/natecostello/cerbo-status"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+# instrument_logger is installed from its git repository, as in the other
+# decoders (rec_bms_status, wakespeed-status).
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+only-include = ["cerbo.py"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
