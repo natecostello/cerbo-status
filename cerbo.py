@@ -151,13 +151,11 @@ class CerboMonitor(Listener, Instrument):
         self.on_message_received(msg)
 
     def translateMessageAndUpdate(self, message):
-        found = vreg(message.arbitration_id, message.is_extended_id, message.data)
-        if found is None:
+        # A frame too short for its register's value is not read, so it
+        # leaves the last value as it was.
+        if not self.reads(message):
             return
-        register, data = found
-
-        if register not in SIZES:
-            return
+        register, data = vreg(message.arbitration_id, message.is_extended_id, message.data)
         size = SIZES[register]
 
         def scaled(signed, scale):

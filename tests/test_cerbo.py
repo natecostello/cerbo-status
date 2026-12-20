@@ -131,6 +131,15 @@ def test_frames_that_are_not_victron_register_broadcasts_are_ignored():
     assert set(monitor.allmeasurements.values()) == {""}
 
 
+def test_a_frame_too_short_for_its_register_keeps_the_last_value():
+    monitor = CerboMonitor()
+    monitor(register(cerbo.UNDOCUMENTED_201C, bytes.fromhex("70690000")))
+    short = register(cerbo.UNDOCUMENTED_201C, bytes.fromhex("7069"))
+    monitor(short)
+    assert not monitor.reads(short)
+    assert monitor.getmeasurement("cerbo-can.Register 0x201C.raw") == "26992"
+
+
 def test_an_unknown_register_is_not_read_and_changes_nothing():
     monitor = CerboMonitor()
     message = register(0x2015, bytes.fromhex("64000000"))
