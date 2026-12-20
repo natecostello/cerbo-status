@@ -15,9 +15,12 @@ import can
 from cerbo import CerboMonitor
 
 monitor = CerboMonitor()
-monitor(can.Message(arbitration_id=0x1CEFFFE1, is_extended_id=True,
-                    data=bytes.fromhex("6699FF0FC4220000")))
-monitor.allmeasurements   # {'cerbo-can.SOC.%': '89.0', ...}
+monitor(
+    can.Message(
+        arbitration_id=0x1CEFFFE1, is_extended_id=True, data=bytes.fromhex("6699FF0FC4220000")
+    )
+)
+monitor.allmeasurements  # {'cerbo-can.SOC.%': '89.0', ...}
 ```
 
 `CerboMonitor` has the same interface as `CanBusMonitor` in
